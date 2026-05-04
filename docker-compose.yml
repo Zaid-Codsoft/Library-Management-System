@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lms-postgres
+    environment:
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD: lms_secret
+      POSTGRES_DB: library_db
+    ports:
+      - "55432:5432"
+    volumes:
+      - lms_pg_data:/var/lib/postgresql/data
+
+volumes:
+  lms_pg_data:
